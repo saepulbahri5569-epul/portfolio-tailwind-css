@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  /*Mengatur warna kustom*/
+  --color-primary: #14b8a6;
+  --color-dark: #0f172a;
+  --color-second: #oklch(55.4% 0.046 257.417):
+    /*Mengatur ukuran screen/breakpoint */
+    --breakpoint-2xl: 1320px;
+}
+
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 16px;
+  padding-left: 16px;
+  max-width: 1320px;
+}
+
+body {
+  font-family: "inter", sans-serif;
+}
+
+.navbar-fixed {
+  @apply fixed top-0 left-0 w-full z-50 bg-white/70 backdrop-blur-xs shadow-sm transition-all duration-300;
+}
+
+.hamburger-line {
+  @apply w-7.5 h-0.5 my-2 block bg-dark;
+}
+
+.hamburger-active > span:nth-child(1) {
+  @apply rotate-45;
+}
+.hamburger-active > span:nth-child(2) {
+  @apply scale-0;
+}
+
+.hamburger-active > span:nth-child(3) {
+  @apply -rotate-45;
+}
