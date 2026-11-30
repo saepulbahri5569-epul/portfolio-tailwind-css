@@ -1,42 +1,128 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  /*Mengatur warna kustom*/
   --color-primary: #14b8a6;
   --color-dark: #0f172a;
-  --color-second: #oklch(55.4% 0.046 257.417):
-    /*Mengatur ukuran screen/breakpoint */
-    --breakpoint-2xl: 1320px;
+  --color-second: oklch(55.4% 0.046 257.417);
+
+  --breakpoint-2xl: 1320px;
 }
 
 .container {
   width: 100%;
+  max-width: 1320px;
   margin-right: auto;
   margin-left: auto;
   padding-right: 16px;
   padding-left: 16px;
-  max-width: 1320px;
 }
 
 body {
-  font-family: "inter", sans-serif;
+  font-family: "Inter", sans-serif;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
 }
 
 .navbar-fixed {
-  @apply fixed top-0 left-0 w-full z-50 bg-white/70 backdrop-blur-xs shadow-sm transition-all duration-300;
+  @apply fixed top-0 left-0 z-50 w-full bg-white/70 shadow-sm backdrop-blur-xs transition-all duration-300;
 }
 
 .hamburger-line {
-  @apply w-7.5 h-0.5 my-2 block bg-dark;
+  @apply my-2 block h-0.5 w-7.5 bg-dark;
 }
 
 .hamburger-active > span:nth-child(1) {
   @apply rotate-45;
 }
+
 .hamburger-active > span:nth-child(2) {
   @apply scale-0;
 }
 
 .hamburger-active > span:nth-child(3) {
   @apply -rotate-45;
+}
+
+#dark-toggle:checked ~ label div.toggle-circle {
+  @apply translate-x-3;
+}
+
+/* =========================================
+   GLOBAL DARK MODE
+========================================= */
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+/* Text Colors */
+
+.dark .text-dark {
+  color: #f8fafc;
+}
+
+.dark .text-second {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+/* Background Colors */
+
+.dark .bg-white {
+  background-color: #1e293b;
+}
+
+.dark .bg-slate-100 {
+  background-color: #111827;
+}
+
+.dark .bg-slate-200 {
+  background-color: #334155;
+}
+
+.dark .bg-slate-700 {
+  background-color: #020617;
+}
+
+/* Border Colors */
+
+.dark .border-slate-300 {
+  border-color: #475569;
+}
+
+/* Hamburger */
+
+.dark .hamburger-line {
+  background-color: #f8fafc;
+}
+
+/* Fixed Navbar */
+
+.dark .navbar-fixed {
+  background-color: rgb(15 23 42 / 80%);
+}
+
+/* Navbar Dark Mode Fix */
+
+.dark #nav-menu {
+  background-color: #1e293b;
+}
+
+/* Desktop Navbar */
+@media (min-width: 1024px) {
+  .dark #nav-menu {
+    background-color: transparent;
+    box-shadow: none;
+  }
 }
