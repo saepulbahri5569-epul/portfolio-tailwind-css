@@ -14,16 +14,29 @@ window.onscroll = function () {
 const hamburger = document.querySelector("#hamburger");
 const navMenu = document.querySelector("#nav-menu");
 
+// Buka / tutup menu + ubah garis jadi silang
+function setMenu(open) {
+  navMenu.classList.toggle("hidden", !open);
+  hamburger.classList.toggle("hamburger-active", open);
+  hamburger.setAttribute("aria-expanded", String(open));
+  hamburger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+}
+
 function closeMenu() {
-  navMenu.classList.add("hidden");
-  hamburger.setAttribute("aria-expanded", "false");
+  setMenu(false);
 }
 
 hamburger.addEventListener("click", function () {
-  const isOpen = !navMenu.classList.contains("hidden");
-  navMenu.classList.toggle("hidden", isOpen);
-  hamburger.setAttribute("aria-expanded", String(!isOpen));
+  const isClosed = navMenu.classList.contains("hidden");
+  setMenu(isClosed);
 });
+
+// Tutup menu kalau layar dilebarkan ke ukuran desktop
+window
+  .matchMedia("(min-width: 1024px)")
+  .addEventListener("change", function (e) {
+    if (e.matches) closeMenu();
+  });
 
 // Klik di luar
 window.addEventListener("click", function (e) {

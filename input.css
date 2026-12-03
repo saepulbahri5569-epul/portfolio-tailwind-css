@@ -177,78 +177,112 @@
   color: #062b28 !important;
 }
 
-/* Tombol Ikon Navbar */
-.nav-icon-btn {
-  @apply flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 transition duration-300;
-  background-color: transparent !important;
-  color: #475569 !important;
-}
-
-.nav-icon-btn:hover {
-  color: #14b8a6 !important;
-  background-color: rgb(20 184 166 / 10%) !important;
-}
-
-.dark .nav-icon-btn {
-  color: #cbd5e1 !important;
-}
-
-.dark .nav-icon-btn:hover {
-  color: #2dd4bf !important;
-  background-color: rgb(20 184 166 / 14%) !important;
-}
-
 /* Logo Navbar */
 .dark .nav-logo {
-  color: #f8fafc !important;
+  color: #f8fafc;
 }
 
-/* Tombol Ikon Navbar */
-.nav-icon-btn {
-  @apply flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition duration-300;
-  color: #475569;
-  background-color: transparent;
+/*
+  Tombol Ikon Navbar (toggle tema + hamburger)
+  Ditaruh di @layer components supaya class utility seperti
+  lg:hidden tetap bisa menang. Kalau ditulis di luar layer,
+  display: flex dari sini akan menimpa lg:hidden, sehingga
+  hamburger ikut muncul di desktop.
+*/
+@layer components {
+  .nav-icon-btn {
+    @apply inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent transition duration-300;
+    color: #475569;
+  }
+
+  .nav-icon-btn:hover {
+    color: #14b8a6;
+    background-color: rgb(20 184 166 / 10%);
+  }
+
+  .dark .nav-icon-btn {
+    color: #cbd5e1;
+  }
+
+  .dark .nav-icon-btn:hover {
+    color: #2dd4bf;
+    background-color: rgb(20 184 166 / 14%);
+  }
+
+  /* Toggle tema tetap pakai susunan swap bawaan daisyUI */
+  .nav-icon-btn.swap {
+    display: inline-grid;
+  }
+
+  /* Hamburger: 3 garis, berubah jadi silang saat menu terbuka */
+  .hamburger {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hamburger-line {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    transition:
+      transform 300ms ease-in-out,
+      opacity 200ms ease-in-out;
+  }
+
+  /* 7px = tinggi garis (2px) + jarak antar garis (5px) */
+  .hamburger-active .hamburger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .hamburger-active .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .hamburger-active .hamburger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
 }
 
-.nav-icon-btn:hover {
-  color: #14b8a6;
-  background-color: rgb(20 184 166 / 10%);
-}
-
-.dark .nav-icon-btn {
-  color: #cbd5e1;
-}
-
-.dark .nav-icon-btn:hover {
-  color: #14b8a6;
-  background-color: rgb(20 184 166 / 12%);
-}
-
-/* Dark Mode */
-.dark .text-slate-500 {
-  color: #94a3b8;
-}
-
-.dark .bg-slate-100 {
-  background-color: #0e1729;
-}
-
-.dark .bg-slate-200 {
-  background-color: #1e293b;
-}
-
-.dark .border-slate-300 {
-  border-color: #334155;
-}
-
-/* Dark Mode Text */
+/*
+  Dark Mode: warna yang ditulis langsung di HTML
+  Pakai :where(.dark) di dalam @layer utilities supaya
+  hover:text-primary, hover:border-primary, dll. tetap jalan.
+*/
 @layer utilities {
+  /* Teks */
   :where(.dark) .text-dark {
     color: #f1f5f9;
   }
 
   :where(.dark) .text-second {
     color: #94a3b8;
+  }
+
+  :where(.dark) .text-slate-500 {
+    color: #94a3b8;
+  }
+
+  /* Kartu (bg-white) ikut gelap, jadi teks terang terbaca lagi */
+  :where(.dark) .bg-white {
+    background-color: #1e293b;
+  }
+
+  /* Section selang-seling (Skills, Blog) */
+  :where(.dark) .bg-slate-100 {
+    background-color: #0e1729;
+  }
+
+  /* Input & textarea: lebih gelap dari kartu supaya kelihatan */
+  :where(.dark) .bg-slate-200 {
+    background-color: #0f172a;
+  }
+
+  /* Lingkaran ikon sosmed */
+  :where(.dark) .border-slate-300 {
+    border-color: #475569;
   }
 }
 
@@ -293,9 +327,8 @@
   .reveal {
     @apply translate-y-0 opacity-100 transition-none;
   }
-}
 
-/* Logo Navbar */
-.dark .nav-logo {
-  color: #f8fafc;
+  .hamburger-line {
+    transition: none;
+  }
 }
