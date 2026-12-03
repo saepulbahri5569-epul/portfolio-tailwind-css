@@ -161,6 +161,19 @@ skillTabs.forEach(function (tab) {
 });
 
 // Contact Form
+// ------------------------------------------------------------
+// PENGATURAN
+// FORMSPREE_ID: isi kalau mau pesan masuk ke email kamu.
+//   1. Daftar gratis di https://formspree.io
+//   2. Buat form baru (New Form), pakai email saepulbahri5569@gmail.com
+//   3. Salin kode di belakang /f/ pada endpoint-nya.
+//      Contoh: https://formspree.io/f/xyzabcd  ->  FORMSPREE_ID = "xyzabcd"
+// Kalau FORMSPREE_ID dikosongkan, form akan membuka WhatsApp
+// dengan pesan yang sudah terisi otomatis.
+const FORMSPREE_ID = "";
+const WHATSAPP_NUMBER = "6287705034282"; // 0877... ditulis jadi 62877...
+// ------------------------------------------------------------
+
 const contactForm = document.getElementById("contact-form");
 
 if (contactForm) {
@@ -169,37 +182,59 @@ if (contactForm) {
   const spinner = document.getElementById("form-spinner");
   const alertBox = document.getElementById("form-alert");
   const alertText = document.getElementById("form-alert-text");
+  const formNote = document.getElementById("form-note");
+
+  const useFormspree = FORMSPREE_ID.trim() !== "";
+  const buttonLabel = useFormspree ? "Kirim Pesan" : "Kirim lewat WhatsApp";
+
+  submitText.textContent = buttonLabel;
+  if (formNote) {
+    formNote.textContent = useFormspree
+      ? "Pesanmu akan langsung masuk ke email saya."
+      : "WhatsApp akan terbuka dengan pesanmu, tinggal tekan kirim.";
+  }
 
   const showAlert = function (type, message) {
-    alertBox.classList.remove(
-      "hidden",
-      "alert-success",
-      "alert-error",
-      "alert-soft",
-    );
+    alertBox.classList.remove("hidden", "alert-success", "alert-error");
     alertBox.classList.add("alert-soft", "alert-" + type);
     alertText.textContent = message;
+    alertBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  const hideAlert = function () {
+    alertBox.classList.add("hidden");
   };
 
   const setLoading = function (loading) {
     submitBtn.disabled = loading;
     spinner.classList.toggle("hidden", !loading);
-    submitText.textContent = loading ? "Mengirim..." : "Kirim Pesan";
+    submitText.textContent = loading ? "Mengirim..." : buttonLabel;
   };
 
-  contactForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
+  const sendToWhatsApp = function (name, email, message) {
+    const text = "Halo Epul, saya " + name + " (" + email + ").\n\n" + message;
+    const url =
+      "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
 
-    if (contactForm.action.includes("GANTI_ID_FORM_KAMU")) {
-      showAlert("error", "Endpoint Formspree belum diisi. Cek bagian setup.");
-      return;
+    const waWindow = window.open(url, "_blank");
+    if (waWindow) {
+      waWindow.opener = null;
+    } else {
+      // Kalau tab baru diblokir browser, buka di tab yang sama
+      window.location.href = url;
     }
 
+    showAlert(
+      "success",
+      "WhatsApp sudah dibuka. Tekan kirim di sana supaya pesannya sampai ya.",
+    );
+  };
+
+  const sendToFormspree = async function () {
     setLoading(true);
-    alertBox.classList.add("hidden");
 
     try {
-      const response = await fetch(contactForm.action, {
+      const response = await fetch("https://formspree.io/f/" + FORMSPREE_ID, {
         method: "POST",
         body: new FormData(contactForm),
         headers: { Accept: "application/json" },
@@ -222,9 +257,38 @@ if (contactForm) {
         showAlert("error", message);
       }
     } catch (error) {
-      showAlert("error", "Tidak ada koneksi internet. Periksa jaringanmu.");
+      showAlert(
+        "error",
+        "Gagal terhubung. Periksa koneksi internetmu lalu coba lagi.",
+      );
     } finally {
       setLoading(false);
+    }
+  };
+
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    hideAlert();
+
+    const data = new FormData(contactForm);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    // Kolom jebakan terisi berarti yang mengirim adalah bot
+    if (data.get("_gotcha")) return;
+
+    // Browser sudah mengecek kolom kosong & format email,
+    // ini untuk isian yang cuma berisi spasi
+    if (!name || !message) {
+      showAlert("error", "Nama dan pesan tidak boleh kosong.");
+      return;
+    }
+
+    if (useFormspree) {
+      sendToFormspree();
+    } else {
+      sendToWhatsApp(name, email, message);
     }
   });
 }
