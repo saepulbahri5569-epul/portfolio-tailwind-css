@@ -163,14 +163,11 @@ skillTabs.forEach(function (tab) {
 // Contact Form
 // ------------------------------------------------------------
 // PENGATURAN
-// FORMSPREE_ID: isi kalau mau pesan masuk ke email kamu.
-//   1. Daftar gratis di https://formspree.io
-//   2. Buat form baru (New Form), pakai email saepulbahri5569@gmail.com
-//   3. Salin kode di belakang /f/ pada endpoint-nya.
-//      Contoh: https://formspree.io/f/xyzabcd  ->  FORMSPREE_ID = "xyzabcd"
+// FORMSPREE_ID: kode di belakang /f/ pada endpoint Formspree.
+//   Endpoint: https://formspree.io/f/xrpqnnyg  ->  FORMSPREE_ID = "xrpqnnyg"
 // Kalau FORMSPREE_ID dikosongkan, form akan membuka WhatsApp
 // dengan pesan yang sudah terisi otomatis.
-const FORMSPREE_ID = "";
+const FORMSPREE_ID = "xrpqnnyg";
 const WHATSAPP_NUMBER = "6287705034282"; // 0877... ditulis jadi 62877...
 // ------------------------------------------------------------
 
@@ -209,6 +206,53 @@ if (contactForm) {
     submitBtn.disabled = loading;
     spinner.classList.toggle("hidden", !loading);
     submitText.textContent = loading ? "Mengirim..." : buttonLabel;
+  };
+
+  // Tandai kolom yang ditolak Formspree (garis merah daisyUI)
+  const FIELD_LABELS = { name: "Nama", email: "Email", message: "Pesan" };
+
+  const markInvalid = function (fieldName) {
+    const field = contactForm.elements[fieldName];
+    if (!field || !field.classList) return null;
+    field.setAttribute("aria-invalid", "true");
+    field.classList.add(
+      field.tagName === "TEXTAREA" ? "textarea-error" : "input-error",
+    );
+    return field;
+  };
+
+  const clearInvalid = function (field) {
+    field.removeAttribute("aria-invalid");
+    field.classList.remove("input-error", "textarea-error");
+  };
+
+  // Hapus tanda merah begitu kolomnya diperbaiki
+  contactForm.addEventListener("input", function (e) {
+    if (e.target.hasAttribute("aria-invalid")) clearInvalid(e.target);
+  });
+
+  // Ubah pesan error Formspree (bahasa Inggris) ke bahasa Indonesia
+  const translateError = function (err) {
+    if (err.code === "TYPE_EMAIL") return "format email tidak valid";
+    if (err.code === "REQUIRED_FIELD_EMPTY") return "wajib diisi";
+    if (err.code === "REQUIRED_FIELD_MISSING") return "wajib diisi";
+    return err.message;
+  };
+
+  const showFormspreeErrors = function (errors) {
+    let firstInvalid = null;
+
+    const messages = errors.map(function (err) {
+      if (!err.field) return translateError(err);
+      const field = markInvalid(err.field);
+      if (field && !firstInvalid) firstInvalid = field;
+      return (
+        (FIELD_LABELS[err.field] || err.field) + ": " + translateError(err)
+      );
+    });
+
+    showAlert("error", messages.join(". "));
+    if (firstInvalid) firstInvalid.focus();
   };
 
   const sendToWhatsApp = function (name, email, message) {
@@ -250,11 +294,11 @@ if (contactForm) {
         const data = await response.json().catch(function () {
           return null;
         });
-        const message =
-          data && data.errors && data.errors.length
-            ? data.errors.map((err) => err.message).join(", ")
-            : "Gagal mengirim. Coba lagi beberapa saat.";
-        showAlert("error", message);
+        if (data && data.errors && data.errors.length) {
+          showFormspreeErrors(data.errors);
+        } else {
+          showAlert("error", "Gagal mengirim. Coba lagi beberapa saat.");
+        }
       }
     } catch (error) {
       showAlert(
@@ -269,6 +313,7 @@ if (contactForm) {
   contactForm.addEventListener("submit", function (e) {
     e.preventDefault();
     hideAlert();
+    contactForm.querySelectorAll("[aria-invalid]").forEach(clearInvalid);
 
     const data = new FormData(contactForm);
     const name = String(data.get("name") || "").trim();
