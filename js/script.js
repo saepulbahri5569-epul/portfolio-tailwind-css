@@ -1,76 +1,90 @@
-// Navbar Fixed
-window.onscroll = function () {
-  const header = document.querySelector("header");
-  const fixedNav = header.offsetTop;
-  const toTop = document.querySelector("#to-top");
+// Navbar Scroll
+const navbarPill = document.getElementById("navbar-pill");
+const toTop = document.querySelector("#to-top");
 
-  if (window.pageYOffset > fixedNav) {
-    header.classList.add("navbar-fixed");
-    toTop.classList.remove("hidden");
-    toTop.classList.add("flex");
-  } else {
-    header.classList.remove("navbar-fixed");
-    toTop.classList.remove("flex");
-    toTop.classList.add("hidden");
-  }
+window.onscroll = function () {
+  const scrolled = window.pageYOffset > 20;
+
+  navbarPill.classList.toggle("navbar-scrolled", scrolled);
+  toTop.classList.toggle("hidden", !scrolled);
+  toTop.classList.toggle("flex", scrolled);
 };
 
 // Hamburger
 const hamburger = document.querySelector("#hamburger");
 const navMenu = document.querySelector("#nav-menu");
 
+function closeMenu() {
+  navMenu.classList.add("hidden");
+  hamburger.setAttribute("aria-expanded", "false");
+}
+
 hamburger.addEventListener("click", function () {
-  hamburger.classList.toggle("hamburger-active");
-  navMenu.classList.toggle("hidden");
-  hamburger.setAttribute(
-    "aria-expanded",
-    hamburger.classList.contains("hamburger-active"),
-  );
+  const isOpen = !navMenu.classList.contains("hidden");
+  navMenu.classList.toggle("hidden", isOpen);
+  hamburger.setAttribute("aria-expanded", String(!isOpen));
 });
 
-// Klik di luar hamburger
+// Klik di luar
 window.addEventListener("click", function (e) {
   if (!e.target.closest("#hamburger") && !e.target.closest("#nav-menu")) {
-    hamburger.classList.remove("hamburger-active");
-    navMenu.classList.add("hidden");
-    hamburger.setAttribute("aria-expanded", "false");
+    closeMenu();
   }
 });
 
-// Tutup menu setelah klik link
+// Tutup setelah klik link
 navMenu.querySelectorAll('a[href^="#"]').forEach(function (link) {
-  link.addEventListener("click", function () {
-    if (window.innerWidth < 1024) {
-      hamburger.classList.remove("hamburger-active");
-      navMenu.classList.add("hidden");
-      hamburger.setAttribute("aria-expanded", "false");
-    }
-  });
+  link.addEventListener("click", closeMenu);
+});
+
+// Escape
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") closeMenu();
 });
 
 // Darkmode toggle
 const darkToggle = document.getElementById("dark-toggle");
 
-if (darkToggle) {
-  const savedTheme = localStorage.getItem("theme");
-  const isDark = savedTheme === "dark";
-
+function applyTheme(isDark) {
   document.documentElement.classList.toggle("dark", isDark);
   document.documentElement.setAttribute(
     "data-theme",
     isDark ? "epul-dark" : "epul-light",
   );
-  darkToggle.checked = isDark;
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+}
+
+if (darkToggle) {
+  darkToggle.checked = document.documentElement.classList.contains("dark");
 
   darkToggle.addEventListener("change", function () {
-    const isDark = this.checked;
+    applyTheme(this.checked);
+  });
+}
 
-    document.documentElement.classList.toggle("dark", isDark);
-    document.documentElement.setAttribute(
-      "data-theme",
-      isDark ? "epul-dark" : "epul-light",
-    );
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+// Active Nav Link
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".nav-link");
+
+if (sections.length && navLinks.length) {
+  const navObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+
+        navLinks.forEach(function (link) {
+          link.classList.toggle(
+            "nav-link-active",
+            link.getAttribute("href") === "#" + entry.target.id,
+          );
+        });
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
+
+  sections.forEach(function (section) {
+    navObserver.observe(section);
   });
 }
 
@@ -133,31 +147,6 @@ skillTabs.forEach(function (tab) {
   });
 });
 
-// Active Nav Link
-const sections = document.querySelectorAll("section[id]");
-const navLinks = document.querySelectorAll(".nav-link");
-
-if (sections.length && navLinks.length) {
-  const navObserver = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-
-        navLinks.forEach(function (link) {
-          const active = link.getAttribute("href") === "#" + entry.target.id;
-          link.classList.toggle("text-primary", active);
-          link.classList.toggle("font-semibold", active);
-        });
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px" },
-  );
-
-  sections.forEach(function (section) {
-    navObserver.observe(section);
-  });
-}
-
 // Contact Form
 const contactForm = document.getElementById("contact-form");
 
@@ -215,11 +204,7 @@ if (contactForm) {
         });
         const message =
           data && data.errors && data.errors.length
-            ? data.errors
-                .map(function (err) {
-                  return err.message;
-                })
-                .join(", ")
+            ? data.errors.map((err) => err.message).join(", ")
             : "Gagal mengirim. Coba lagi beberapa saat.";
         showAlert("error", message);
       }

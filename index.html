@@ -23,118 +23,137 @@
   </head>
   <body>
     <!-- Header Start -->
-    <header
-      class="absolute top-0 left-0 z-10 flex w-full items-center bg-transparent"
-    >
+    <header class="fixed top-0 left-0 z-50 w-full px-4 pt-4">
       <div class="container">
-        <div class="relative flex items-center justify-between">
-          <div class="px-4">
-            <a href="#home" class="block py-6 text-lg font-bold text-dark">
-              Saepul<span class="text-primary">Bahri</span>
-            </a>
-          </div>
+        <div
+          id="navbar-pill"
+          class="navbar-pill relative flex items-center justify-between gap-3 rounded-full px-4 py-2.5 lg:px-5"
+        >
+          <!-- Logo -->
+          <a
+            href="#home"
+            class="nav-logo shrink-0 text-lg font-bold tracking-tight text-dark"
+          >
+            Saepul<span class="text-primary">Bahri</span
+            ><span class="text-primary">.</span>
+          </a>
 
-          <div class="flex items-center px-4">
+          <!-- Menu Desktop -->
+          <nav class="hidden lg:block">
+            <ul class="flex items-center gap-1">
+              <li>
+                <a href="#home" class="nav-link nav-link-active">Beranda</a>
+              </li>
+              <li><a href="#about" class="nav-link">Tentang</a></li>
+              <li><a href="#skills" class="nav-link">Skills</a></li>
+              <li><a href="#portofolio" class="nav-link">Portofolio</a></li>
+              <li><a href="#blog" class="nav-link">Blog</a></li>
+            </ul>
+          </nav>
+
+          <!-- Aksi Kanan -->
+          <div class="flex shrink-0 items-center gap-2">
+            <!-- Toggle Tema -->
+            <label
+              class="nav-icon-btn swap swap-rotate"
+              aria-label="Ganti tema terang atau gelap"
+            >
+              <input type="checkbox" id="dark-toggle" class="hidden" />
+
+              <!-- Matahari -->
+              <svg
+                class="swap-off h-5 w-5 fill-current"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"
+                />
+              </svg>
+
+              <!-- Bulan -->
+              <svg
+                class="swap-on h-5 w-5 fill-current"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z"
+                />
+              </svg>
+            </label>
+
+            <!-- CTA -->
+            <a
+              href="#contact"
+              class="btn hidden rounded-full! px-5 text-sm font-semibold btn-primary btn-sm sm:inline-flex"
+            >
+              Hubungi Saya
+            </a>
+
+            <!-- Hamburger -->
             <button
               id="hamburger"
-              name="hamburger"
               type="button"
-              aria-label="Menu navigasi"
+              aria-label="Buka menu"
+              aria-controls="nav-menu"
               aria-expanded="false"
-              class="absolute right-4 block lg:hidden"
+              class="nav-icon-btn lg:hidden"
             >
-              <span
-                class="hamburger-line origin-top-left transition duration-300 ease-in-out"
-              ></span>
-              <span
-                class="hamburger-line transition duration-300 ease-in-out"
-              ></span>
-              <span
-                class="hamburger-line origin-bottom-left transition duration-300 ease-in-out"
-              ></span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
             </button>
-
-            <nav
-              id="nav-menu"
-              class="absolute top-full right-4 hidden w-full max-w-62.5 rounded-lg bg-white py-5 shadow-lg lg:static lg:block lg:max-w-full lg:rounded-none lg:bg-transparent lg:shadow-none dark:shadow-slate-500"
-            >
-              <ul class="block lg:flex lg:items-center">
-                <li class="group">
-                  <a
-                    href="#home"
-                    class="nav-link mx-8 flex py-2 text-base text-dark transition duration-300 hover:text-primary"
-                    >Beranda</a
-                  >
-                </li>
-                <li class="group">
-                  <a
-                    href="#about"
-                    class="nav-link mx-8 flex py-2 text-base text-dark transition duration-300 hover:text-primary"
-                    >Tentang saya</a
-                  >
-                </li>
-                <li class="group">
-                  <a
-                    href="#skills"
-                    class="nav-link mx-8 flex py-2 text-base text-dark transition duration-300 hover:text-primary"
-                    >Skills</a
-                  >
-                </li>
-                <li class="group">
-                  <a
-                    href="#portofolio"
-                    class="nav-link mx-8 flex py-2 text-base text-dark transition duration-300 hover:text-primary"
-                    >Portofolio</a
-                  >
-                </li>
-                <li class="group">
-                  <a
-                    href="#blog"
-                    class="nav-link mx-8 flex py-2 text-base text-dark transition duration-300 hover:text-primary"
-                    >Blog</a
-                  >
-                </li>
-                <li class="group">
-                  <a
-                    href="#contact"
-                    class="nav-link mx-8 flex py-2 text-base text-dark transition duration-300 hover:text-primary"
-                    >Contact</a
-                  >
-                </li>
-                <li class="flex items-center pl-8">
-                  <div class="flex items-center">
-                    <span class="mr-2 text-sm text-slate-500">Light</span>
-
-                    <input type="checkbox" class="hidden" id="dark-toggle" />
-
-                    <label for="dark-toggle">
-                      <div
-                        class="flex h-5 w-9 cursor-pointer items-center rounded-full bg-slate-500 p-1"
-                      >
-                        <div
-                          class="toggle-circle h-4 w-4 rounded-full bg-white transition duration-300 ease-in-out"
-                        ></div>
-                      </div>
-                    </label>
-
-                    <span class="ml-2 text-sm text-slate-500">Dark</span>
-                  </div>
-                </li>
-              </ul>
-            </nav>
           </div>
+
+          <!-- Menu Mobile -->
+          <nav
+            id="nav-menu"
+            class="navbar-pill absolute top-full right-0 left-0 mt-3 hidden rounded-3xl p-3 lg:hidden"
+          >
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="#home" class="nav-link nav-link-active">Beranda</a>
+              </li>
+              <li><a href="#about" class="nav-link">Tentang</a></li>
+              <li><a href="#skills" class="nav-link">Skills</a></li>
+              <li><a href="#portofolio" class="nav-link">Portofolio</a></li>
+              <li><a href="#blog" class="nav-link">Blog</a></li>
+              <li><a href="#clients" class="nav-link">Clients</a></li>
+              <li class="mt-2">
+                <a
+                  href="#contact"
+                  class="btn w-full rounded-full! font-semibold btn-primary btn-sm"
+                  >Hubungi Saya</a
+                >
+              </li>
+            </ul>
+          </nav>
         </div>
       </div>
     </header>
     <!-- Header End -->
-
     <!-- Hero Section Start -->
-    <section id="home" class="scroll-mt-24 pt-36 pb-16 lg:pt-32 lg:pb-32">
+    <section id="home" class="-scroll-mt-28 pt-36 pb-16 lg:pt-32 lg:pb-32">
       <div class="container">
         <div class="flex flex-wrap items-center">
           <div class="w-full px-4 lg:w-1/2">
             <span
-              class="badge badge-soft badge-primary mb-4 gap-1.5 px-3 py-3 text-xs font-semibold"
+              class="mb-4 badge gap-1.5 badge-soft px-3 py-3 text-xs font-semibold badge-primary"
             >
               <span class="inline-block h-2 w-2 rounded-full bg-primary"></span>
               Siswa X RPL · Subang
@@ -150,7 +169,7 @@
                 class="mt-1 block min-h-[1.2em] text-3xl font-medium text-primary lg:text-4xl"
               >
                 <span id="typing-text">Web Developer</span
-                ><span class="typing-caret ml-0.5"></span>
+                ><span class="ml-0.5 typing-caret"></span>
               </span>
             </h1>
 
@@ -164,12 +183,12 @@
             <div class="flex flex-wrap items-center gap-3">
               <a
                 href="#contact"
-                class="btn btn-primary rounded-full! px-8 text-base font-semibold"
+                class="btn rounded-full! px-8 text-base font-semibold btn-primary"
                 >Hubungi Saya</a
               >
               <a
                 href="#portofolio"
-                class="btn btn-outline btn-primary rounded-full! px-8 text-base font-semibold"
+                class="btn rounded-full! btn-outline px-8 text-base font-semibold btn-primary"
                 >Lihat Karya</a
               >
             </div>
@@ -352,21 +371,21 @@
           <button
             type="button"
             data-skill-tab="frontend"
-            class="skill-tab btn btn-sm skill-tab-active rounded-full! px-6"
+            class="skill-tab skill-tab-active btn rounded-full! px-6 btn-sm"
           >
             Frontend
           </button>
           <button
             type="button"
             data-skill-tab="tools"
-            class="skill-tab btn btn-sm rounded-full! px-6"
+            class="skill-tab btn rounded-full! px-6 btn-sm"
           >
             Tools
           </button>
           <button
             type="button"
             data-skill-tab="learning"
-            class="skill-tab btn btn-sm rounded-full! px-6"
+            class="skill-tab btn rounded-full! px-6 btn-sm"
           >
             Sedang Dipelajari
           </button>
@@ -375,78 +394,78 @@
         <div class="grid grid-cols-2 gap-4 px-4 md:grid-cols-3 lg:grid-cols-4">
           <div
             data-skill-panel="frontend"
-            class="card card-border bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-orange-500">&lt;/&gt;</span>
               <h3 class="text-base font-semibold text-dark">HTML5</h3>
-              <span class="badge badge-soft badge-primary badge-sm">Dasar</span>
+              <span class="badge badge-soft badge-sm badge-primary">Dasar</span>
             </div>
           </div>
 
           <div
             data-skill-panel="frontend"
-            class="card card-border bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-sky-500">#</span>
               <h3 class="text-base font-semibold text-dark">CSS3</h3>
-              <span class="badge badge-soft badge-primary badge-sm">Dasar</span>
+              <span class="badge badge-soft badge-sm badge-primary">Dasar</span>
             </div>
           </div>
 
           <div
             data-skill-panel="frontend"
-            class="card card-border bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-yellow-500">JS</span>
               <h3 class="text-base font-semibold text-dark">JavaScript</h3>
-              <span class="badge badge-soft badge-primary badge-sm">Dasar</span>
+              <span class="badge badge-soft badge-sm badge-primary">Dasar</span>
             </div>
           </div>
 
           <div
             data-skill-panel="frontend"
-            class="card card-border bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-primary">~</span>
               <h3 class="text-base font-semibold text-dark">Tailwind CSS</h3>
-              <span class="badge badge-soft badge-primary badge-sm">v4</span>
+              <span class="badge badge-soft badge-sm badge-primary">v4</span>
             </div>
           </div>
 
           <div
             data-skill-panel="tools"
-            class="card card-border hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-orange-600">⎇</span>
               <h3 class="text-base font-semibold text-dark">Git</h3>
-              <span class="badge badge-soft badge-primary badge-sm">Dasar</span>
+              <span class="badge badge-soft badge-sm badge-primary">Dasar</span>
             </div>
           </div>
 
           <div
             data-skill-panel="tools"
-            class="card card-border hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-dark">◐</span>
               <h3 class="text-base font-semibold text-dark">GitHub</h3>
-              <span class="badge badge-soft badge-primary badge-sm">Pages</span>
+              <span class="badge badge-soft badge-sm badge-primary">Pages</span>
             </div>
           </div>
 
           <div
             data-skill-panel="tools"
-            class="card card-border hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-blue-500">VS</span>
               <h3 class="text-base font-semibold text-dark">VS Code</h3>
-              <span class="badge badge-soft badge-primary badge-sm"
+              <span class="badge badge-soft badge-sm badge-primary"
                 >Harian</span
               >
             </div>
@@ -454,23 +473,23 @@
 
           <div
             data-skill-panel="tools"
-            class="card card-border hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-purple-500">◈</span>
               <h3 class="text-base font-semibold text-dark">Figma</h3>
-              <span class="badge badge-soft badge-primary badge-sm">Dasar</span>
+              <span class="badge badge-soft badge-sm badge-primary">Dasar</span>
             </div>
           </div>
 
           <div
             data-skill-panel="learning"
-            class="card card-border hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-cyan-500">⚛</span>
               <h3 class="text-base font-semibold text-dark">React</h3>
-              <span class="badge badge-soft badge-warning badge-sm"
+              <span class="badge badge-soft badge-sm badge-warning"
                 >Belajar</span
               >
             </div>
@@ -478,12 +497,12 @@
 
           <div
             data-skill-panel="learning"
-            class="card card-border hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-green-600">⬢</span>
               <h3 class="text-base font-semibold text-dark">Node.js</h3>
-              <span class="badge badge-soft badge-warning badge-sm"
+              <span class="badge badge-soft badge-sm badge-warning"
                 >Belajar</span
               >
             </div>
@@ -491,12 +510,12 @@
 
           <div
             data-skill-panel="learning"
-            class="card card-border hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-indigo-500">🐘</span>
               <h3 class="text-base font-semibold text-dark">PHP</h3>
-              <span class="badge badge-soft badge-warning badge-sm"
+              <span class="badge badge-soft badge-sm badge-warning"
                 >Belajar</span
               >
             </div>
@@ -504,12 +523,12 @@
 
           <div
             data-skill-panel="learning"
-            class="card card-border hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+            class="card hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
             <div class="card-body items-center gap-2 p-6 text-center">
               <span class="text-3xl font-black text-blue-600">🗄</span>
               <h3 class="text-base font-semibold text-dark">MySQL</h3>
-              <span class="badge badge-soft badge-warning badge-sm"
+              <span class="badge badge-soft badge-sm badge-warning"
                 >Belajar</span
               >
             </div>
@@ -540,7 +559,7 @@
           class="grid grid-cols-1 gap-6 px-4 md:grid-cols-2 xl:mx-auto xl:w-10/12"
         >
           <div
-            class="card card-border group overflow-hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl"
+            class="group card overflow-hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-xl"
           >
             <figure class="overflow-hidden">
               <img
@@ -564,7 +583,7 @@
           </div>
 
           <div
-            class="card card-border group overflow-hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl"
+            class="group card overflow-hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-xl"
           >
             <figure class="overflow-hidden">
               <img
@@ -588,7 +607,7 @@
           </div>
 
           <div
-            class="card card-border group overflow-hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl"
+            class="group card overflow-hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-xl"
           >
             <figure class="overflow-hidden">
               <img
@@ -612,7 +631,7 @@
           </div>
 
           <div
-            class="card card-border group overflow-hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl"
+            class="group card overflow-hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-xl"
           >
             <figure class="overflow-hidden">
               <img
@@ -714,7 +733,7 @@
 
         <div class="grid grid-cols-1 gap-6 px-4 lg:grid-cols-2 xl:grid-cols-3">
           <div
-            class="card card-border group overflow-hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl"
+            class="group card overflow-hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-xl"
           >
             <figure class="overflow-hidden">
               <img
@@ -733,7 +752,7 @@
                 Exercitationem, odit.
               </p>
               <div class="card-actions">
-                <a href="#" class="btn btn-primary btn-sm rounded-full! px-5"
+                <a href="#" class="btn rounded-full! px-5 btn-primary btn-sm"
                   >Baca Selengkapnya</a
                 >
               </div>
@@ -741,7 +760,7 @@
           </div>
 
           <div
-            class="card card-border group overflow-hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl"
+            class="group card overflow-hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-xl"
           >
             <figure class="overflow-hidden">
               <img
@@ -760,7 +779,7 @@
                 placeat dolores ea ex.
               </p>
               <div class="card-actions">
-                <a href="#" class="btn btn-primary btn-sm rounded-full! px-5"
+                <a href="#" class="btn rounded-full! px-5 btn-primary btn-sm"
                   >Baca Selengkapnya</a
                 >
               </div>
@@ -768,7 +787,7 @@
           </div>
 
           <div
-            class="card card-border group overflow-hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl"
+            class="group card overflow-hidden bg-white transition duration-300 card-border hover:-translate-y-1 hover:border-primary hover:shadow-xl"
           >
             <figure class="overflow-hidden">
               <img
@@ -787,7 +806,7 @@
                 placeat dolores ea ex.
               </p>
               <div class="card-actions">
-                <a href="#" class="btn btn-primary btn-sm rounded-full! px-5"
+                <a href="#" class="btn rounded-full! px-5 btn-primary btn-sm"
                   >Baca Selengkapnya</a
                 >
               </div>
@@ -821,7 +840,7 @@
             <div class="flex flex-col gap-4">
               <a
                 href="mailto:saepulbahri5569@gmail.com"
-                class="card card-border bg-white transition duration-300 hover:border-primary hover:shadow-md"
+                class="card bg-white transition duration-300 card-border hover:border-primary hover:shadow-md"
               >
                 <div class="card-body flex-row items-center gap-4 p-5">
                   <span
@@ -853,7 +872,7 @@
                 href="https://github.com/saepulbahri5569-epul"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="card card-border bg-white transition duration-300 hover:border-primary hover:shadow-md"
+                class="card bg-white transition duration-300 card-border hover:border-primary hover:shadow-md"
               >
                 <div class="card-body flex-row items-center gap-4 p-5">
                   <span
@@ -880,7 +899,39 @@
                 </div>
               </a>
 
-              <div class="card card-border bg-white">
+              <a
+                href="https://github.com/saepulbahri5569-epul"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card bg-white transition duration-300 card-border hover:border-primary hover:shadow-md"
+              >
+                <div class="card-body flex-row items-center gap-4 p-5">
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+                  >
+                    <svg
+                      role="img"
+                      viewBox="0 0 24 24"
+                      width="20"
+                      class="fill-current"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <title>WhatsApp</title>
+                      <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                      />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-medium text-second">WhatsApp</p>
+                    <p class="truncate text-sm font-semibold text-dark">
+                      087705034282
+                    </p>
+                  </div>
+                </div>
+              </a>
+
+              <div class="card bg-white card-border">
                 <div class="card-body flex-row items-center gap-4 p-5">
                   <span
                     class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
@@ -917,13 +968,13 @@
               id="contact-form"
               action="https://formspree.io/f/GANTI_ID_FORM_KAMU"
               method="POST"
-              class="card card-border bg-white"
+              class="card bg-white card-border"
             >
               <div class="card-body gap-5">
                 <div
                   id="form-alert"
                   role="alert"
-                  class="alert alert-soft hidden"
+                  class="alert hidden alert-soft"
                 >
                   <span id="form-alert-text"></span>
                 </div>
@@ -942,7 +993,7 @@
                       required
                       autocomplete="name"
                       placeholder="Nama kamu"
-                      class="input input-bordered focus:input-primary w-full bg-slate-200 text-dark"
+                      class="input-bordered input w-full bg-slate-200 text-dark focus:input-primary"
                     />
                   </div>
 
@@ -959,7 +1010,7 @@
                       required
                       autocomplete="email"
                       placeholder="email@contoh.com"
-                      class="input input-bordered focus:input-primary w-full bg-slate-200 text-dark"
+                      class="input-bordered input w-full bg-slate-200 text-dark focus:input-primary"
                     />
                   </div>
                 </div>
@@ -976,7 +1027,7 @@
                     required
                     rows="5"
                     placeholder="Tulis pesan kamu di sini..."
-                    class="textarea focus:textarea-primary w-full bg-slate-200 text-dark"
+                    class="textarea w-full bg-slate-200 text-dark focus:textarea-primary"
                   ></textarea>
                 </div>
 
@@ -991,11 +1042,11 @@
                 <button
                   type="submit"
                   id="form-submit"
-                  class="btn btn-primary w-full rounded-full! text-base font-semibold"
+                  class="btn w-full rounded-full! text-base font-semibold btn-primary"
                 >
                   <span
                     id="form-spinner"
-                    class="loading loading-spinner loading-sm hidden"
+                    class="loading hidden loading-sm loading-spinner"
                   ></span>
                   <span id="form-submit-text">Kirim Pesan</span>
                 </button>
