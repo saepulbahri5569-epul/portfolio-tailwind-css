@@ -161,15 +161,9 @@ skillTabs.forEach(function (tab) {
 });
 
 // Contact Form
-// ------------------------------------------------------------
-// PENGATURAN
-// FORMSPREE_ID: kode di belakang /f/ pada endpoint Formspree.
-//   Endpoint: https://formspree.io/f/xrpqnnyg  ->  FORMSPREE_ID = "xrpqnnyg"
-// Kalau FORMSPREE_ID dikosongkan, form akan membuka WhatsApp
-// dengan pesan yang sudah terisi otomatis.
 const FORMSPREE_ID = "xrpqnnyg";
-const WHATSAPP_NUMBER = "6287705034282"; // 0877... ditulis jadi 62877...
-// ------------------------------------------------------------
+const WHATSAPP_NUMBER = "6287705034282"; 
+
 
 const contactForm = document.getElementById("contact-form");
 
