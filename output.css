@@ -2318,6 +2318,21 @@
     overflow: hidden;
     padding-top: 7.5rem;
   }
+  .hero-bg, .hero-orbit, .hero-card-shine, .hero-badge, .hero-photo::before, .hero-section::before {
+    pointer-events: none;
+  }
+  .hero-copy, .hero-actions {
+    position: relative;
+    z-index: 10;
+  }
+  .float-card {
+    z-index: 5;
+  }
+  @media (max-width: 63.999rem) {
+    .hero-photo::before {
+      width: 130%;
+    }
+  }
   .hero-bg {
     position: absolute;
     z-index: -2;

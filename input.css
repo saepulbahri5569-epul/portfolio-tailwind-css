@@ -571,6 +571,37 @@
     padding-top: 7.5rem;
   }
 
+  /* ===== FIX: tombol hero selalu di atas ornamen ===== */
+
+  /* 1. Ornamen dekoratif tidak boleh menangkap klik/hover */
+  .hero-bg,
+  .hero-orbit,
+  .hero-card-shine,
+  .hero-badge,
+  .hero-photo::before,
+  .hero-section::before {
+    pointer-events: none;
+  }
+
+  /* 2. Naikkan konten hero ke layer positif */
+  .hero-copy,
+  .hero-actions {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* 3. Kartu melayang di bawah tombol, tapi tetap bisa diklik sendiri */
+  .float-card {
+    z-index: 5;
+  }
+
+  /* 4. Glow tidak perlu melebar sampai keluar layar di HP */
+  @media (max-width: 63.999rem) {
+    .hero-photo::before {
+      width: 130%;
+    }
+  }
+
   /* Latar titik + sorotan kursor */
   .hero-bg {
     position: absolute;
