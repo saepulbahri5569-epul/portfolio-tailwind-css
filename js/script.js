@@ -804,5 +804,159 @@
     if (alertWa) alertWa.addEventListener("click", whatsappFallback);
   }
 
+  // === MUSIC PLAYER (MP3 ENGINE + WIDGET TOGGLE) ===
+  const MUSIC_TRACKS = [
+    {
+      title: "What If I Call",
+      artist: "Alex Crichton",
+      src: "assets/music/what-if-i-call.mp3",
+      cover: "assets/foto1.jpeg",
+    },
+    {
+      title: "Ini Abadi",
+      artist: "Perunggu",
+      src: "assets/music/Ini-Abadi.mp3",
+      cover: "assets/foto2.jpeg",
+    },
+    {
+      title: "Masa ini Nanti",
+      artist: "Nuca",
+      src: "assets/music/Masa-ini-Nanti-dan-masa-indah-lainnya.mp3",
+      cover: "assets/foto3.jpeg",
+    },
+    {
+      title: "Take Me Home",
+      artist: "John Denver",
+      src: "assets/music/Take-Me-Home.mp3",
+      cover: "assets/foto4.jpeg",
+    },
+    {
+      title: "Takkan Terganti",
+      artist: "Marcell",
+      src: "assets/music/Takkan-Terganti.mp3",
+      cover: "assets/foto5.jpeg",
+    },
+    {
+      title: "Merry Christmas, I Miss You",
+      artist: "Alex Crichton",
+      src: "assets/music/Merry-Chirstmas-i-miss-you.mp3",
+      cover: "assets/foto6.jpeg",
+    },
+  ];
+
+  const musicWidgetEl = $("#music-widget");
+  const musicTriggerEl = $(".music-trigger", musicWidgetEl);
+  const musicAudioEl = $("#music-audio");
+  const musicPlayBtnEl = $("#music-play-btn");
+  const musicPrevBtnEl = $("#music-prev");
+  const musicNextBtnEl = $("#music-next");
+  const musicTitleEl = $("#music-title");
+  const musicArtistEl = $("#music-artist");
+  const musicCoverImgEl = $("#music-cover-img");
+  const musicProgressEl = $("#music-progress");
+  const musicProgressBarEl = $(".music-progress-bar");
+  const musicTrackCountEl = $("#music-track-count");
+
+  let currentTrackIdx = 0;
+  let isMusicPlaying = false;
+
+  function loadMusicTrack(index) {
+    if (!musicAudioEl || MUSIC_TRACKS.length === 0) return;
+    currentTrackIdx =
+      ((index % MUSIC_TRACKS.length) + MUSIC_TRACKS.length) %
+      MUSIC_TRACKS.length;
+    const track = MUSIC_TRACKS[currentTrackIdx];
+
+    musicAudioEl.src = track.src;
+    if (musicTitleEl) musicTitleEl.textContent = track.title;
+    if (musicArtistEl) musicArtistEl.textContent = track.artist;
+    if (musicCoverImgEl) musicCoverImgEl.src = track.cover;
+    if (musicTrackCountEl)
+      musicTrackCountEl.textContent =
+        currentTrackIdx + 1 + " / " + MUSIC_TRACKS.length;
+    if (musicProgressBarEl) musicProgressBarEl.style.width = "0%";
+
+    if (isMusicPlaying) musicAudioEl.play().catch(() => {});
+  }
+
+  function toggleMusicPlay() {
+    if (!musicAudioEl) return;
+    if (isMusicPlaying) {
+      musicAudioEl.pause();
+    } else {
+      musicAudioEl.play().catch(() => {});
+    }
+    isMusicPlaying = !isMusicPlaying;
+    if (musicPlayBtnEl) {
+      musicPlayBtnEl.classList.toggle("is-playing", isMusicPlaying);
+      musicPlayBtnEl.setAttribute("aria-pressed", String(isMusicPlaying));
+    }
+  }
+
+  if (musicAudioEl && MUSIC_TRACKS.length > 0) {
+    loadMusicTrack(0);
+
+    if (musicPlayBtnEl)
+      musicPlayBtnEl.addEventListener("click", toggleMusicPlay);
+    if (musicNextBtnEl)
+      musicNextBtnEl.addEventListener("click", () =>
+        loadMusicTrack(currentTrackIdx + 1),
+      );
+    if (musicPrevBtnEl)
+      musicPrevBtnEl.addEventListener("click", () =>
+        loadMusicTrack(currentTrackIdx - 1),
+      );
+
+    musicAudioEl.addEventListener("ended", () =>
+      loadMusicTrack(currentTrackIdx + 1),
+    );
+
+    musicAudioEl.addEventListener("timeupdate", () => {
+      if (musicAudioEl.duration && musicProgressBarEl) {
+        const pct = (musicAudioEl.currentTime / musicAudioEl.duration) * 100;
+        musicProgressBarEl.style.width = pct + "%";
+      }
+    });
+
+    if (musicProgressEl) {
+      musicProgressEl.addEventListener("click", (e) => {
+        if (!musicAudioEl.duration) return;
+        const rect = musicProgressEl.getBoundingClientRect();
+        const pct = (e.clientX - rect.left) / rect.width;
+        musicAudioEl.currentTime = pct * musicAudioEl.duration;
+      });
+    }
+  }
+
+  if (musicWidgetEl && musicTriggerEl) {
+    musicTriggerEl.addEventListener("click", () => {
+      if (!finePointer.matches || window.innerWidth < 1024) {
+        musicWidgetEl.classList.toggle("is-open");
+        musicTriggerEl.setAttribute(
+          "aria-expanded",
+          String(musicWidgetEl.classList.contains("is-open")),
+        );
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!musicWidgetEl.contains(e.target)) {
+        musicWidgetEl.classList.remove("is-open");
+        musicTriggerEl.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        musicWidgetEl.classList.remove("is-open");
+        musicTriggerEl.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024) musicWidgetEl.classList.remove("is-open");
+    });
+  }
+
   onScroll();
 })();
