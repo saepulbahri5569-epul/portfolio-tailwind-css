@@ -51,7 +51,8 @@
       rel="stylesheet"
     />
     <link href="./output.css" rel="stylesheet" />
-    <script src="./js/script.js" defer></script>
+    <script src="assets/music-sync-data.js" defer></script>
+    <script src="js/script.js" defer></script>
   </head>
   <body>
     <!-- Ikon (sprite) -->
@@ -1540,7 +1541,35 @@
             <p class="music-song" id="music-title">-</p>
             <p class="music-artist" id="music-artist">-</p>
           </div>
+          <div class="music-equalizer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
         </div>
+
+        <div class="music-meta-row">
+          <span id="music-key" class="music-key">Key belum diatur</span>
+
+          <button
+            id="music-lyrics-toggle"
+            class="music-lyrics-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="music-lyrics"
+          >
+            Lihat lirik
+          </button>
+        </div>
+
+        <section
+          id="music-lyrics"
+          class="music-lyrics"
+          hidden
+          aria-live="polite"
+        >
+          <p id="music-lyric-line">
+            Tambahkan lirik dan timestamp lagu di daftar musik.
+          </p>
+        </section>
 
         <!-- PROGRESS BAR -->
         <div class="music-progress">

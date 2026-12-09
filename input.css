@@ -3099,3 +3099,110 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Detail lagu, lirik, dan animasi player */
+.music-info {
+  flex: 1;
+}
+
+.music-equalizer {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+  margin-top: 6px;
+  opacity: 0.35;
+}
+
+.music-equalizer span {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform-origin: center;
+}
+
+.music-side-widget.is-playing .music-equalizer {
+  opacity: 1;
+}
+
+.music-side-widget.is-playing .music-equalizer span {
+  animation: music-bounce 700ms ease-in-out infinite alternate;
+}
+
+.music-side-widget.is-playing .music-equalizer span:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.music-side-widget.is-playing .music-equalizer span:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+.music-side-widget.is-playing .music-equalizer span:nth-child(4) {
+  animation-delay: 100ms;
+}
+
+@keyframes music-bounce {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 14px;
+  }
+}
+
+.music-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 1rem 0.65rem;
+}
+
+.music-key {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.music-lyrics-toggle {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.music-lyrics-toggle:hover {
+  color: var(--accent);
+}
+
+.music-lyrics[hidden] {
+  display: none;
+}
+
+.music-lyrics {
+  margin: 0 1rem 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--ink);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* Progress lebih menonjol saat musik berjalan */
+.music-side-widget.is-playing .music-progress-bar {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-side-widget.is-playing .music-equalizer span {
+    animation: none;
+  }
+}

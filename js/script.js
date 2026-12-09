@@ -805,44 +805,7 @@
   }
 
   // === MUSIC PLAYER (MP3 ENGINE + WIDGET TOGGLE) ===
-  const MUSIC_TRACKS = [
-    {
-      title: "What If I Call",
-      artist: "Alex Crichton",
-      src: "assets/music/what-if-i-call.mp3",
-      cover: "assets/foto1.jpeg",
-    },
-    {
-      title: "Ini Abadi",
-      artist: "Perunggu",
-      src: "assets/music/Ini-Abadi.mp3",
-      cover: "assets/foto2.jpeg",
-    },
-    {
-      title: "Masa ini Nanti",
-      artist: "Nuca",
-      src: "assets/music/Masa-ini-Nanti-dan-masa-indah-lainnya.mp3",
-      cover: "assets/foto3.jpeg",
-    },
-    {
-      title: "Take Me Home",
-      artist: "John Denver",
-      src: "assets/music/Take-Me-Home.mp3",
-      cover: "assets/foto4.jpeg",
-    },
-    {
-      title: "Takkan Terganti",
-      artist: "Marcell",
-      src: "assets/music/Takkan-Terganti.mp3",
-      cover: "assets/foto5.jpeg",
-    },
-    {
-      title: "Merry Christmas, I Miss You",
-      artist: "Alex Crichton",
-      src: "assets/music/Merry-Chirstmas-i-miss-you.mp3",
-      cover: "assets/foto6.jpeg",
-    },
-  ];
+  const MUSIC_TRACKS = window.MUSIC_TRACKS_SYNC || [];
 
   const musicWidgetEl = $("#music-widget");
   const musicTriggerEl = $(".music-trigger", musicWidgetEl);
@@ -856,6 +819,10 @@
   const musicProgressEl = $("#music-progress");
   const musicProgressBarEl = $(".music-progress-bar");
   const musicTrackCountEl = $("#music-track-count");
+  const musicKeyEl = $("#music-key");
+  const musicLyricsToggleEl = $("#music-lyrics-toggle");
+  const musicLyricsPanelEl = $("#music-lyrics");
+  const musicLyricLineEl = $("#music-lyric-line");
 
   let currentTrackIdx = 0;
   let isMusicPlaying = false;
@@ -877,6 +844,35 @@
     if (musicProgressBarEl) musicProgressBarEl.style.width = "0%";
 
     if (isMusicPlaying) musicAudioEl.play().catch(() => {});
+    if (musicKeyEl) {
+      musicKeyEl.textContent = "Key: " + (track.key || "belum diatur");
+    }
+    if (musicLyricLineEl) {
+      musicLyricLineEl.textContent = "Memuat lirik…";
+    }
+  }
+
+  function updateMusicLyric() {
+    if (!musicLyricLineEl || !musicAudioEl) return;
+
+    const lyrics = MUSIC_TRACKS[currentTrackIdx].lyrics || [];
+
+    if (lyrics.length === 0) {
+      musicLyricLineEl.textContent = "Lirik belum ditambahkan untuk lagu ini.";
+      return;
+    }
+
+    let currentLine = null;
+
+    for (const line of lyrics) {
+      if (musicAudioEl.currentTime >= line.time) {
+        currentLine = line;
+      } else {
+        break;
+      }
+    }
+
+    musicLyricLineEl.textContent = currentLine ? currentLine.text : "♪";
   }
 
   function toggleMusicPlay() {
@@ -890,6 +886,9 @@
     if (musicPlayBtnEl) {
       musicPlayBtnEl.classList.toggle("is-playing", isMusicPlaying);
       musicPlayBtnEl.setAttribute("aria-pressed", String(isMusicPlaying));
+    }
+    if (musicWidgetEl) {
+      musicWidgetEl.classList.toggle("is-playing", isMusicPlaying);
     }
   }
 
@@ -916,6 +915,8 @@
         const pct = (musicAudioEl.currentTime / musicAudioEl.duration) * 100;
         musicProgressBarEl.style.width = pct + "%";
       }
+
+      updateMusicLyric();
     });
 
     if (musicProgressEl) {
@@ -924,6 +925,20 @@
         const rect = musicProgressEl.getBoundingClientRect();
         const pct = (e.clientX - rect.left) / rect.width;
         musicAudioEl.currentTime = pct * musicAudioEl.duration;
+      });
+    }
+
+    if (musicLyricsToggleEl && musicLyricsPanelEl) {
+      musicLyricsToggleEl.addEventListener("click", () => {
+        const willOpen = musicLyricsPanelEl.hidden;
+
+        musicLyricsPanelEl.hidden = !willOpen;
+        musicLyricsToggleEl.setAttribute("aria-expanded", String(willOpen));
+        musicLyricsToggleEl.textContent = willOpen
+          ? "Sembunyikan lirik"
+          : "Lihat lirik";
+
+        if (willOpen) updateMusicLyric();
       });
     }
   }
