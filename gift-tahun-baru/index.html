@@ -62,6 +62,22 @@
     .envelope.open .env-flap { transform: rotateX(180deg); z-index: 1; }
     .envelope.open .seal { opacity: 0; }
     .envelope.open .letter-peek { transform: translateY(-65px); }
+
+.envelope-area{perspective:900px;transform-style:preserve-3d}.envelope{transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+.letter-peek{z-index:1;left:18px;right:18px;top:8px;height:112px;border:1px solid rgba(156,111,127,.18);box-shadow:0 5px 16px rgba(80,48,65,.12);background:repeating-linear-gradient(to bottom,#fffdf8 0 17px,#f5e9e4 18px 19px);transform:translateY(0) scale(.96)}
+.envelope.open{transform:translateY(10px) rotateX(4deg)}.envelope.open .env-flap{transform:rotateX(180deg);z-index:1;transition:transform .85s cubic-bezier(.18,.72,.2,1)}.envelope.open .letter-peek{z-index:5;animation:letterRise 1.25s cubic-bezier(.16,.82,.22,1) .28s both}
+@keyframes letterRise{0%{transform:translateY(0) scale(.96)}45%{transform:translateY(-42px) scale(1.01)}72%{transform:translateY(-83px) scale(1.035)}100%{transform:translateY(-72px) scale(1.02)}}
+.petal-orbit{position:absolute;inset:-36px;pointer-events:none;opacity:0;transform:scale(.55) rotate(-18deg);transition:opacity .5s ease,transform 1.15s cubic-bezier(.2,.8,.2,1)}
+.petal-orbit span{position:absolute;left:50%;top:50%;width:22px;height:39px;margin:-20px -11px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#f8d9d2,#c9869a)}
+.petal-orbit span:nth-child(1){transform:rotate(0deg) translateY(-76px)}.petal-orbit span:nth-child(2){transform:rotate(45deg) translateY(-76px)}.petal-orbit span:nth-child(3){transform:rotate(90deg) translateY(-76px)}.petal-orbit span:nth-child(4){transform:rotate(135deg) translateY(-76px)}.petal-orbit span:nth-child(5){transform:rotate(180deg) translateY(-76px)}.petal-orbit span:nth-child(6){transform:rotate(225deg) translateY(-76px)}.petal-orbit span:nth-child(7){transform:rotate(270deg) translateY(-76px)}.petal-orbit span:nth-child(8){transform:rotate(315deg) translateY(-76px)}.intro.blooming .petal-orbit{opacity:.92;transform:scale(1) rotate(0)}
+.memory-card{width:min(100%,510px);margin:28px auto 8px;padding:14px 14px 18px;border:1px solid rgba(255,255,255,.55);border-radius:9px;background:#fffaf5;color:#5a4653;box-shadow:0 20px 55px rgba(8,5,18,.24);transform:rotate(-1.2deg);transition:transform .45s ease}
+.memory-card:hover{transform:rotate(0) translateY(-4px)}.memory-photo{display:block;width:100%;aspect-ratio:3/4;max-height:460px;object-fit:cover;object-position:center 48%;border-radius:4px;transition:transform .8s ease}
+.memory-card.photo-open .memory-photo{transform:scale(1.035)}.memory-caption{padding:14px 7px 2px;text-align:center;font-family:Georgia,serif;font-size:17px;line-height:1.55}
+.memory-meta{display:flex;justify-content:space-between;margin:8px 7px 0;color:#a58a98;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.memory-note{display:none;margin:12px 7px 0;padding:12px 14px;border-radius:10px;background:#f8eee9;color:#765b6c;text-align:center;font-family:Georgia,serif;font-size:14px;line-height:1.65}.memory-note.show{display:block}
+.memory-actions{text-align:center;padding-top:14px}.memory-actions .soft-btn{color:#76556a;border-color:rgba(161,112,137,.22);background:#f7e9e5}
+@media(max-width:540px){.memory-card{width:min(100%,390px)}.memory-photo{max-height:390px}}
+
     .primary-btn, .soft-btn {
       border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; padding: 0 23px;
       font: inherit; font-size: 14px; font-weight: 650; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
@@ -129,6 +145,7 @@
       <h1 id="mainTitle">Ada surat kecil<br>buat <span style="color:#efb8bb;font-style:italic">kamu.</span></h1>
       <p class="intro-copy">Ada sesuatu yang tadi belum sempat aku sampaikan. Tenang, kali ini nggak perlu buru-buru bangun dari alam mimpi. Hehehe.</p>
       <div class="envelope-area" aria-hidden="true">
+        <div class="petal-orbit"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="envelope" id="envelope">
           <div class="letter-peek"></div>
           <div class="env-left"></div><div class="env-right"></div><div class="env-flap"></div><div class="env-front"></div>
@@ -160,6 +177,13 @@
         </div>
         <div class="paper-footer"><span>Dari seseorang yang masih belajar jadi lebih peka.</span><span class="tiny-heart">♡</span></div>
       </article>
+      <section class="memory-card" id="memoryCard">
+        <img class="memory-photo" src="data:image/webp;base64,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" alt="Momen video call saat seseorang tertidur, dengan kamera laptop terlihat di sudut layar" loading="lazy">
+        <div class="memory-meta"><span>A tiny memory</span><span>One sleepy call · 2026</span></div>
+        <div class="memory-caption">"Katanya cuma sebentar, ternyata alam mimpi punya cara sendiri untuk memenangkan malam itu." 🤭</div>
+        <div class="memory-actions"><button class="soft-btn" id="memoryBtn" type="button" aria-expanded="false">Buka sedikit kenangannya ✨</button></div>
+        <div class="memory-note" id="memoryNote">Satu layar, dua orang, dan satu yang akhirnya lebih dulu berangkat ke alam mimpi. WKWKWK. Tapi justru momen kecil begini yang bikin cerita kita punya warna sendiri. 🤍</div>
+      </section>
       <div class="afterword">
         <p>Sudah sampai akhir? Hehe. Ada satu catatan kecil lagi, khusus buat kamu.</p>
         <button class="soft-btn" id="secretBtn" type="button" aria-expanded="false">Psst... ada catatan rahasia 🤫</button>
@@ -185,6 +209,7 @@
         star.style.height = size + 'px';
         stars.appendChild(star);
       }
+      const intro = document.getElementById('intro');
       const openGift = document.getElementById('openGift');
       const envelope = document.getElementById('envelope');
       const letterSection = document.getElementById('letterSection');
@@ -192,6 +217,7 @@
       openGift.addEventListener('click', () => {
         if (opened) return;
         opened = true;
+        intro.classList.add('blooming');
         envelope.classList.add('open');
         openGift.textContent = 'Suratnya sedang dibuka...';
         openGift.disabled = true;
@@ -200,7 +226,7 @@
           requestAnimationFrame(() => letterSection.classList.add('show'));
           openGift.textContent = 'Hadiah berhasil dibuka 🤍';
           letterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 650);
+        }, 1450);
       });
       const secretBtn = document.getElementById('secretBtn');
       const secretNote = document.getElementById('secretNote');
@@ -209,6 +235,10 @@
         secretBtn.setAttribute('aria-expanded', String(shown));
         secretBtn.textContent = shown ? 'Tutup catatan rahasia ✨' : 'Psst... ada catatan rahasia 🤫';
       });
+      const memoryBtn = document.getElementById('memoryBtn');
+      const memoryCard = document.getElementById('memoryCard');
+      const memoryNote = document.getElementById('memoryNote');
+      memoryBtn.addEventListener('click', () => { const shown = memoryNote.classList.toggle('show'); memoryCard.classList.toggle('photo-open',shown); memoryBtn.setAttribute('aria-expanded',String(shown)); memoryBtn.textContent = shown ? 'Tutup kenangan ✨' : 'Buka sedikit kenangannya ✨'; });
       const toast = document.getElementById('toast');
       let toastTimer;
       document.getElementById('aminBtn').addEventListener('click', () => {
