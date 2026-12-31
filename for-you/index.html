@@ -103,8 +103,8 @@
     .memory-card .memory-caption { padding-top:17px; }
     .memory-card .memory-meta { margin-bottom:2px; }
     .memory-card .memory-note { margin-top:14px; }
-    .letter-body p { opacity:0;transform:translateY(13px);transition:opacity .65s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms); }
-    .letter-section.show .letter-body p { opacity:1;transform:translateY(0); }
+    html:not(.aos-enabled) .letter-body p { opacity:0;transform:translateY(13px);transition:opacity .65s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms); }
+    html:not(.aos-enabled) .letter-section.show .letter-body p { opacity:1;transform:translateY(0); }
     .seal { animation:sealPulse 2.8s ease-in-out infinite; }
     @keyframes sealPulse { 0%,100%{box-shadow:0 3px 9px rgba(93,44,61,.25),0 0 0 0 rgba(185,110,126,0)} 50%{box-shadow:0 3px 9px rgba(93,44,61,.25),0 0 0 9px rgba(185,110,126,.11)} }
     .envelope.open .seal { animation:none; }
@@ -112,6 +112,39 @@
     @keyframes petalFall { 0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0deg)} 12%{opacity:.82} 100%{opacity:0;transform:translate3d(var(--drift,40px),85vh,0) rotate(520deg)} }
     @media(max-width:540px) { .particle-hint { bottom:10px;font-size:9px;padding:8px 12px; }.letter-body p { transition-duration:.5s; } }
     @media(prefers-reduced-motion:reduce) { .letter-body p { opacity:1;transform:none;transition:none; }.seal { animation:none; }.bloom-petal { display:none; } }
+
+
+    /* Scroll reveal: native, lightweight AOS-style motion */
+    html.aos-enabled [data-aos] {
+      opacity: 0;
+      transition-property: opacity, transform, filter;
+      transition-duration: .78s, .92s, .78s;
+      transition-timing-function: ease, cubic-bezier(.2,.72,.2,1), ease;
+      transition-delay: var(--aos-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    html.aos-enabled [data-aos="fade-up"] { transform: translate3d(0, 34px, 0); }
+    html.aos-enabled [data-aos="zoom-in"] { transform: translate3d(0, 18px, 0) scale(.955); filter: blur(3px); }
+    html.aos-enabled [data-aos].is-inview { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+    html.aos-enabled .letter-body p[data-aos] {
+      opacity: 0; transform: translate3d(0, 22px, 0);
+      transition-property: opacity, transform;
+      transition-duration: .62s, .72s;
+      transition-timing-function: ease, cubic-bezier(.2,.72,.2,1);
+      transition-delay: var(--aos-delay, 0ms);
+    }
+    html.aos-enabled .letter-body p[data-aos].is-inview { opacity: 1; transform: translate3d(0,0,0); }
+    @media (max-width: 540px) {
+      html.aos-enabled [data-aos="fade-up"] { transform: translate3d(0, 23px, 0); }
+      html.aos-enabled .letter-body p[data-aos] { transform: translate3d(0, 16px, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.aos-enabled [data-aos],
+      html.aos-enabled .letter-body p[data-aos] {
+        opacity: 1 !important; transform: none !important; filter: none !important;
+        transition: none !important; will-change: auto !important;
+      }
+    }
 
     .primary-btn, .soft-btn {
       border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; padding: 0 23px;
@@ -192,7 +225,7 @@
     </section>
 
     <section class="letter-section" id="letterSection" aria-label="Surat tahun baru">
-      <article class="paper">
+      <article class="paper" data-aos="fade-up" data-aos-delay="0">
         <div class="paper-top"><span>Catatan kecil untukmu</span><span>01 · 01 · 2027</span></div>
         <h2 class="letter-title">Happyyy New Yearrr! <em>🤍🎆</em></h2>
         <div class="letter-body">
@@ -212,7 +245,7 @@
         </div>
         <div class="paper-footer"><span>Dari seseorang yang masih belajar jadi lebih peka.</span><span class="tiny-heart">♡</span></div>
       </article>
-      <section class="memory-card" id="memoryCard">
+      <section class="memory-card" id="memoryCard" data-aos="zoom-in" data-aos-delay="80">
         <img id="memorySource" class="memory-source" src="data:image/webp;base64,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" alt="Momen video call saat seseorang tertidur, dengan kamera laptop terlihat di sudut layar">
         <button class="particle-stage" id="particleStage" type="button" aria-label="Sentuh untuk menyusun foto dan tulisan dari partikel" aria-pressed="false">
           <canvas id="memoryCanvas" aria-hidden="true"></canvas>
@@ -224,18 +257,44 @@
         <div class="memory-actions"><button class="soft-btn" id="memoryNoteBtn" type="button" aria-expanded="false">Buka sedikit kenangannya ✨</button></div>
         <div class="memory-note" id="memoryNote">Satu layar, dua orang, dan satu yang akhirnya lebih dulu berangkat ke alam mimpi. WKWKWK. Tapi justru momen kecil begini yang bikin cerita kita punya warna sendiri. 🤍</div>
       </section>
-      <div class="afterword">
+      <div class="afterword" data-aos="fade-up" data-aos-delay="60">
         <p>Sudah sampai akhir? Hehe. Ada satu catatan kecil lagi, khusus buat kamu.</p>
         <button class="soft-btn" id="secretBtn" type="button" aria-expanded="false">Psst... ada catatan rahasia 🤫</button>
         <div class="secret" id="secretNote">Kalau kamu bacanya sambil senyum, berarti misi kecil ini berhasil. Kalau belum, mungkin aku harus latihan merangkai kata lagi. WKWKWK. Yang jelas, semoga tahun ini memperlakukanmu dengan lembut, ya. 🤍</div>
         <button class="primary-btn" id="aminBtn" type="button">Aamiin untuk semua doa baiknya ✨</button>
       </div>
     </section>
-    <div class="bottom-note">made with a little courage & lots of good wishes</div>
+    <div class="bottom-note" data-aos="fade-up" data-aos-delay="0">made with a little courage & lots of good wishes</div>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite">Aamiin. Semoga hal-hal baik menemukan jalannya. 🤍</div>
   <script>
     (() => {
+      // Scroll reveal — IntersectionObserver keeps this dependency-free.
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const letterParagraphs = Array.from(document.querySelectorAll('.letter-body p'));
+      letterParagraphs.forEach((paragraph, index) => {
+        paragraph.dataset.aos = 'fade-up';
+        paragraph.style.setProperty('--aos-delay', (index % 3) * 55 + 'ms');
+      });
+      const revealTargets = Array.from(document.querySelectorAll('[data-aos]'));
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealTargets.forEach((element) => element.classList.add('is-inview'));
+      } else {
+        revealTargets.forEach((element) => {
+          const authoredDelay = Number(element.dataset.aosDelay || 0);
+          element.style.setProperty('--aos-delay', Math.max(0, Math.min(authoredDelay, 240)) + 'ms');
+        });
+        document.documentElement.classList.add('aos-enabled');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-inview');
+            observer.unobserve(entry.target);
+          });
+        }, { root: null, rootMargin: '0px 0px -9% 0px', threshold: 0.12 });
+        revealTargets.forEach((element) => revealObserver.observe(element));
+      }
+
       const stars = document.getElementById('stars');
       for (let i = 0; i < 54; i++) {
         const star = document.createElement('span');
@@ -265,7 +324,6 @@
         window.setTimeout(() => {
           letterSection.classList.add('visible');
           requestAnimationFrame(() => letterSection.classList.add('show'));
-          document.querySelectorAll('.letter-body p').forEach((p,i)=>p.style.setProperty('--reveal-delay',(i*105)+'ms'));
           openGift.textContent = 'Hadiah berhasil dibuka 🤍';
           letterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 1850);
