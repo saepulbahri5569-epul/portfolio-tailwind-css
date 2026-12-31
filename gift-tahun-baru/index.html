@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#201b34" />
+  <meta name="description" content="Sebuah hadiah kecil untuk mengawali tahun yang baru." />
+  <title>A Little New Year Surprise ✨</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #201b34; --night-soft: #342846; --plum: #6d4967;
+      --rose: #e9a9ad; --rose-deep: #bd737f; --cream: #fff9f1;
+      --ink: #433542; --muted: #887784; --gold: #f2d7a0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden; color: #fff8f3;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 12%, rgba(125, 83, 125, .40), transparent 34%),
+        radial-gradient(ellipse at 84% 24%, rgba(117, 76, 111, .33), transparent 32%),
+        radial-gradient(ellipse at 52% 100%, rgba(89, 64, 93, .42), transparent 44%),
+        linear-gradient(145deg, #19172b 0%, #282039 48%, #392943 100%);
+    }
+    body::before, body::after {
+      content: ""; position: fixed; z-index: -1; width: 340px; height: 340px;
+      border-radius: 50%; filter: blur(70px); opacity: .19; pointer-events: none;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    body::before { background: #c47b9c; top: -130px; left: -130px; }
+    body::after { background: #a58bd0; right: -150px; bottom: -140px; animation-delay: -5s; }
+    .stars, .float-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .stars { z-index: 0; }
+    .star {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: #fff4db; opacity: .55; box-shadow: 0 0 10px 2px rgba(255, 238, 205, .34);
+      animation: twinkle 3.8s ease-in-out infinite;
+    }
+    .float-layer { z-index: 5; }
+    .wrap { position: relative; z-index: 1; width: min(100% - 32px, 760px); margin: 0 auto; padding: 52px 0 70px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px;
+      border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
+      background: rgba(255,255,255,.055); color: #f5dfe0; font-size: 11px;
+      letter-spacing: .17em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: "✦"; color: var(--gold); font-size: 12px; }
+    .intro { min-height: 76vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 0 34px; }
+    h1 { margin: 23px 0 12px; max-width: 620px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.5rem, 8vw, 4.55rem); font-weight: 500; line-height: 1.05; letter-spacing: -.045em; }
+    .intro-copy { max-width: 440px; margin: 0 auto; color: rgba(255,245,241,.72); font-size: 15px; line-height: 1.8; }
+    .envelope-area { position: relative; width: 220px; height: 166px; margin: 35px auto 23px; filter: drop-shadow(0 22px 35px rgba(7,5,16,.28)); }
+    .envelope { position: absolute; left: 8px; bottom: 8px; width: 204px; height: 128px; border-radius: 9px; background: #edc3bd; overflow: visible; }
+    .env-front { position: absolute; inset: 0; z-index: 3; background: linear-gradient(145deg, #f5d5c9, #dfaaa9); clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); border-radius: 8px; }
+    .env-left, .env-right { position: absolute; inset: 0; z-index: 2; }
+    .env-left { background: #e7b5b3; clip-path: polygon(0 0, 50% 58%, 0 100%); border-radius: 8px; }
+    .env-right { background: #d99ea5; clip-path: polygon(100% 0, 50% 58%, 100% 100%); border-radius: 8px; }
+    .env-flap { position: absolute; inset: 0 0 auto; height: 76%; z-index: 4; transform-origin: top center; background: linear-gradient(160deg, #f7ddd0, #e9b9b5); clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 8px 8px 0 0; transition: transform .75s cubic-bezier(.2,.7,.2,1); }
+    .seal { position: absolute; z-index: 5; left: 50%; top: 48%; transform: translate(-50%,-50%); width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #b96e7e; color: #fff3e8; box-shadow: 0 3px 9px rgba(93,44,61,.25); font-size: 17px; transition: opacity .3s ease; }
+    .letter-peek { position: absolute; z-index: 1; left: 20px; right: 20px; top: 3px; height: 112px; border-radius: 5px; background: var(--cream); transition: transform .7s ease; }
+    .envelope.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+    .envelope.open .seal { opacity: 0; }
+    .envelope.open .letter-peek { transform: translateY(-65px); }
+    .primary-btn, .soft-btn {
+      border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; padding: 0 23px;
+      font: inherit; font-size: 14px; font-weight: 650; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .primary-btn { color: #4c3547; background: linear-gradient(135deg, #f9d9cd, #e8b0b7); box-shadow: 0 10px 28px rgba(10,7,20,.22); }
+    .primary-btn:hover, .soft-btn:hover { transform: translateY(-2px); }
+    .primary-btn:active, .soft-btn:active { transform: translateY(0); }
+    .primary-btn:focus-visible, .soft-btn:focus-visible, .text-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .micro-note { margin-top: 14px; color: rgba(255,245,241,.48); font-size: 11px; letter-spacing: .04em; }
+    .letter-section { display: none; opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .letter-section.visible { display: block; }
+    .letter-section.show { opacity: 1; transform: translateY(0); }
+    .paper {
+      position: relative; overflow: hidden; padding: clamp(25px, 6vw, 54px); color: var(--ink);
+      border: 1px solid rgba(255,255,255,.58); border-radius: 24px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(234,190,183,.24), transparent 30%),
+        linear-gradient(145deg, #fffdf8, #fff6ef 70%, #f9eee8);
+      box-shadow: 0 28px 90px rgba(7,5,15,.34), 0 2px 10px rgba(255,255,255,.09) inset;
+    }
+    .paper::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #b56f83, #efc6b6, #d3a2b0, #b56f83); }
+    .paper-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; color: #a27b87; font-size: 10px; letter-spacing: .19em; text-transform: uppercase; }
+    .paper-top span:last-child { color: #bc8e78; letter-spacing: .08em; }
+    .letter-title { margin: 0 0 25px; font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -.035em; color: #573f52; }
+    .letter-title em { color: #b66e7e; font-style: normal; }
+    .letter-body { font-family: Georgia, "Times New Roman", serif; font-size: clamp(15px, 2.25vw, 17px); line-height: 1.92; }
+    .letter-body p { margin: 0 0 19px; }
+    .letter-body .latin { margin: 26px 0 16px; color: #a35f72; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 750; letter-spacing: .035em; }
+    .letter-body .prayer { padding: 17px 19px; margin: 19px 0 20px; border-left: 3px solid #d69aa0; border-radius: 0 12px 12px 0; background: rgba(229,183,177,.16); color: #694d60; font-style: italic; }
+    .letter-body .signoff { margin-top: 30px; color: #a35f72; font-style: italic; }
+    .paper-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 32px; padding-top: 19px; border-top: 1px solid rgba(147,105,125,.17); color: #9a8290; font-size: 11px; letter-spacing: .05em; }
+    .tiny-heart { color: #c47d8b; font-size: 17px; }
+    .afterword { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; padding: 32px 10px 5px; }
+    .afterword p { margin: 0; color: rgba(255,245,241,.75); font-family: Georgia, serif; font-size: 17px; line-height: 1.75; }
+    .soft-btn { min-height: 42px; padding: 0 18px; color: #fbe9e4; background: rgba(255,255,255,.085); border: 1px solid rgba(255,255,255,.17); font-size: 12px; }
+    .secret { display: none; max-width: 470px; padding: 16px 19px; border: 1px dashed rgba(244,210,199,.37); border-radius: 16px; background: rgba(255,255,255,.055); color: #f6dedb; font-family: Georgia, serif; line-height: 1.7; animation: rise .45s ease both; }
+    .secret.show { display: block; }
+    .bottom-note { padding-top: 35px; text-align: center; color: rgba(255,245,241,.36); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
+    .float-heart { position: absolute; bottom: -30px; color: #f4c3c4; font-size: 18px; opacity: 0; animation: floatUp 3.4s ease-out forwards; text-shadow: 0 0 14px rgba(249,190,201,.35); }
+    .toast { position: fixed; z-index: 10; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 17px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; color: #fff5f0; background: rgba(48,36,57,.94); box-shadow: 0 10px 30px rgba(0,0,0,.22); font-size: 12px; transition: .3s ease; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @keyframes twinkle { 0%,100% { opacity: .24; transform: scale(.75); } 50% { opacity: .85; transform: scale(1.25); } }
+    @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(35px,-24px,0) scale(1.12); } }
+    @keyframes floatUp { 0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(.7); } 12% { opacity: .8; } 100% { opacity: 0; transform: translateY(-95vh) rotate(32deg) scale(1.25); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 540px) {
+      .wrap { width: min(100% - 22px, 760px); padding-top: 30px; }
+      .intro { min-height: 78vh; }
+      .paper { border-radius: 19px; }
+      .paper-top { font-size: 9px; }
+      .letter-body { line-height: 1.82; }
+      .paper-footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+  <main class="wrap">
+    <section class="intro" id="intro" aria-labelledby="mainTitle">
+      <div class="eyebrow">A little new year surprise · 2027</div>
+      <h1 id="mainTitle">Ada surat kecil<br>buat <span style="color:#efb8bb;font-style:italic">kamu.</span></h1>
+      <p class="intro-copy">Ada sesuatu yang tadi belum sempat aku sampaikan. Tenang, kali ini nggak perlu buru-buru bangun dari alam mimpi. Hehehe.</p>
+      <div class="envelope-area" aria-hidden="true">
+        <div class="envelope" id="envelope">
+          <div class="letter-peek"></div>
+          <div class="env-left"></div><div class="env-right"></div><div class="env-flap"></div><div class="env-front"></div>
+          <div class="seal">♡</div>
+        </div>
+      </div>
+      <button class="primary-btn" id="openGift" type="button">Buka hadiah kecil ini ✨</button>
+      <div class="micro-note">dibuka pelan-pelan, ya</div>
+    </section>
+
+    <section class="letter-section" id="letterSection" aria-label="Surat tahun baru">
+      <article class="paper">
+        <div class="paper-top"><span>Catatan kecil untukmu</span><span>01 · 01 · 2027</span></div>
+        <h2 class="letter-title">Happyyy New Yearrr! <em>🤍🎆</em></h2>
+        <div class="letter-body">
+          <p>Sebenarnya tadi aku mau ngucapin ini secara langsung, sekalian ada sesuatu yang ingin aku sampaikan. Tapi gimana yaa, sepertinya kamu sudah lebih dulu dipanggil alam mimpi. WKWKWK. Ya sudah, daripada aku ganggu penghuni alam mimpi, mending aku titipkan lewat tulisan ini. 🤣</p>
+          <p>Oh iya, maaf juga yaa tadi aku nutup VC-nya begitu saja. Harusnya aku pamit atau bilang baik-baik dulu, bukan mendadak mengakhiri. Bukan karena aku nggak mau ngobrol sama kamu, ya. Aku cuma sadar tadi caraku kurang tepat. Maaf kalau itu bikin kamu kurang nyaman. Lain kali aku bakal lebih perhatian soal hal kecil kayak gitu. (Tapi kalau soal kamu ketiduran duluan, sepertinya aku harus bersaing sama alam mimpi. WKWKWK.)</p>
+          <p class="latin">Kullu 'aamin wa antii bikhair. ❤️</p>
+          <p>Di tahun yang baru ini, aku berharap semoga Allah selalu menjaga kamu, memberikan kesehatan, melancarkan segala urusanmu, memudahkan setiap langkahmu, dan mengabulkan doa-doa yang selama ini kamu panjatkan. Semoga apa yang sedang kamu usahakan bisa menemukan jalannya, dan apa yang sedang kamu harapkan bisa Allah hadirkan di waktu terbaik menurut-Nya.</p>
+          <p class="prayer">Allahumma-j'al haadzihis-sanata sanata khairin wa barakatin wa sa'aadah.</p>
+          <p>Aamiin paling serius, meskipun yang baca mungkin sambil senyum-senyum sendiri. WKWKWK.</p>
+          <p>Oh iya, ada satu hal yang juga ingin aku sampaikan. Maaf yaa kalau selama ini aku masih sering kurang peka, kurang perhatian, atau belum bisa memahami kamu dengan baik. Mungkin ada saat-saat ketika kamu berharap aku lebih mengerti tanpa harus selalu kamu ceritakan. Aku sadar, aku masih perlu banyak belajar tentang bagaimana cara memahami dan memperhatikan seseorang dengan lebih baik.</p>
+          <p>Aku memang nggak selalu pandai membaca keadaan, kadang malah perlu kode yang panjangnya satu paragraf dulu baru paham. WKWKWK. Tapi sungguh, bukan berarti aku nggak peduli.</p>
+          <p>Aku nggak ingin cuma jadi seseorang yang pandai merangkai kata manis, tapi juga ingin belajar menunjukkan kepedulian lewat hal-hal sederhana yang nyata.</p>
+          <p>Dan untuk tahun ini, ada satu harapan kecil dariku. Semoga kita masih diberi kesempatan untuk saling mengenal lebih jauh, saling memahami, saling mendukung, dan tentunya punya lebih banyak cerita untuk dikenang bersama.</p>
+          <p>Aku nggak tahu akan seperti apa perjalanan kita ke depannya, tapi kalau boleh berharap, semoga arahnya selalu menuju hal-hal baik.</p>
+          <p>Sekali lagi, selamat tahun baru yaaa! Jangan lupa bahagia, jaga kesehatan, dan jangan terlalu sering begadang... apalagi sampai meninggalkan orang yang mau ngucapin tahun baru secara langsung. WKWKWK. 🤣❤️</p>
+          <p class="signoff">Have a wonderful year ahead! 🤍</p>
+        </div>
+        <div class="paper-footer"><span>Dari seseorang yang masih belajar jadi lebih peka.</span><span class="tiny-heart">♡</span></div>
+      </article>
+      <div class="afterword">
+        <p>Sudah sampai akhir? Hehe. Ada satu catatan kecil lagi, khusus buat kamu.</p>
+        <button class="soft-btn" id="secretBtn" type="button" aria-expanded="false">Psst... ada catatan rahasia 🤫</button>
+        <div class="secret" id="secretNote">Kalau kamu bacanya sambil senyum, berarti misi kecil ini berhasil. Kalau belum, mungkin aku harus latihan merangkai kata lagi. WKWKWK. Yang jelas, semoga tahun ini memperlakukanmu dengan lembut, ya. 🤍</div>
+        <button class="primary-btn" id="aminBtn" type="button">Aamiin untuk semua doa baiknya ✨</button>
+      </div>
+    </section>
+    <div class="bottom-note">made with a little courage & lots of good wishes</div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite">Aamiin. Semoga hal-hal baik menemukan jalannya. 🤍</div>
+  <script>
+    (() => {
+      const stars = document.getElementById('stars');
+      for (let i = 0; i < 54; i++) {
+        const star = document.createElement('span');
+        star.className = 'star';
+        star.style.left = (Math.random() * 100) + '%';
+        star.style.top = (Math.random() * 100) + '%';
+        star.style.animationDelay = (Math.random() * 4) + 's';
+        star.style.animationDuration = (2.7 + Math.random() * 3.5) + 's';
+        const size = 1 + Math.random() * 2.2;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        stars.appendChild(star);
+      }
+      const openGift = document.getElementById('openGift');
+      const envelope = document.getElementById('envelope');
+      const letterSection = document.getElementById('letterSection');
+      let opened = false;
+      openGift.addEventListener('click', () => {
+        if (opened) return;
+        opened = true;
+        envelope.classList.add('open');
+        openGift.textContent = 'Suratnya sedang dibuka...';
+        openGift.disabled = true;
+        window.setTimeout(() => {
+          letterSection.classList.add('visible');
+          requestAnimationFrame(() => letterSection.classList.add('show'));
+          openGift.textContent = 'Hadiah berhasil dibuka 🤍';
+          letterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 650);
+      });
+      const secretBtn = document.getElementById('secretBtn');
+      const secretNote = document.getElementById('secretNote');
+      secretBtn.addEventListener('click', () => {
+        const shown = secretNote.classList.toggle('show');
+        secretBtn.setAttribute('aria-expanded', String(shown));
+        secretBtn.textContent = shown ? 'Tutup catatan rahasia ✨' : 'Psst... ada catatan rahasia 🤫';
+      });
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      document.getElementById('aminBtn').addEventListener('click', () => {
+        const layer = document.getElementById('floatLayer');
+        const symbols = ['♡', '✦', '♥', '✧'];
+        for (let i = 0; i < 24; i++) {
+          const item = document.createElement('span');
+          item.className = 'float-heart';
+          item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          item.style.left = (Math.random() * 100) + '%';
+          item.style.animationDelay = (Math.random() * .9) + 's';
+          item.style.fontSize = (13 + Math.random() * 16) + 'px';
+          layer.appendChild(item);
+          window.setTimeout(() => item.remove(), 4600);
+        }
+        toast.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3200);
+      });
+    })();
+  </script>
+</body>
+</html>
